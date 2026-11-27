@@ -30,6 +30,9 @@ in {
           keybinds = {
             "agent.cycle" = "tab";
           };
+          session = {
+            verbosity = "high";
+          };
         };
 
         settings = {
@@ -68,6 +71,20 @@ in {
 
       programs.mcp = let
         nodeBin = "${pkgs.nodejs_22}/bin";
+        markitdown-mcp = pkgs.markitdown-mcp.overridePythonAttrs (old: {
+          dependencies =
+            (old.dependencies or [])
+            ++ (with pkgs.python3Packages; [
+              mammoth
+              lxml
+              openpyxl
+              pandas
+              xlrd
+              python-pptx
+              pdfminer-six
+              pdfplumber
+            ]);
+        });
       in {
         enable = true;
         servers = {
@@ -95,10 +112,13 @@ in {
               PATH = "${nodeBin}:/usr/bin:/bin";
             };
           };
-          # will be fixed https://github.com/NixOS/nixpkgs/pull/525695
+          markitdown = {
+            command = lib.getExe markitdown-mcp;
+            enabled = false;
+          };
           playwright = {
             enabled = false;
-            command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
+            command = lib.getExe pkgs.playwright-mcp;
             args = ["--headless"];
           };
         };

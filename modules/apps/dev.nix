@@ -14,7 +14,7 @@ in {
     my._packages = with pkgs;
       [
         jetbrains.clion
-        # jetbrains.pycharm
+        jetbrains.pycharm
         # jetbrains.idea
         # jetbrains.goland
         # jetbrains.rider
