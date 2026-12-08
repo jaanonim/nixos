@@ -46,6 +46,9 @@ in {
         "ssh-keys/${my.mainUser}/ed25519/private" = mkIf cfg.insertPrivKeys {
           path = "${my.homeDirectory}/.ssh/id_ed25519";
         };
+        "ssh-keys/${my.mainUser}/mldsa44-ed25519/private" = mkIf cfg.insertPrivKeys {
+          path = "${my.homeDirectory}/.ssh/id_mldsa44_ed25519";
+        };
       };
       home.file = recursiveMergeAttrs (map (name: {".ssh/${name}" = {source = "${ssh-path}/${name}";};}) ssh-filenames);
     };

@@ -267,10 +267,10 @@
     "jaanonim-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1788634109,
-        "narHash": "sha256-QQ3oDc1ksUEoz2qJ4n05dFUmr1qFKqOPS1cuDFJ5q9I=",
+        "lastModified": 1796745157,
+        "narHash": "sha256-Hd5mM8Xt1QSxSyaIc/sCh5caJ4EqShXFx7cl6CZ8xTw=",
         "ref": "refs/heads/main",
-        "rev": "1bb07c0f88b989fbcdb77832a3d8814d438edacd",
+        "rev": "3565b81716da73fa7e3b1d733a029af9838c0536",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/jaanonim/nixos-secrets.git"
