@@ -10,10 +10,13 @@ with lib; let
   cfg = config.my.ssh;
   secrets-path = toString inputs.jaanonim-secrets;
   ssh-path = "${secrets-path}/ssh/${my.mainUser}";
-  ssh-filenames =
+  ssh-filenames-pub =
     builtins.filter (lib.hasSuffix ".pub")
     (builtins.attrNames (builtins.readDir ssh-path));
-  ssh-files = map (name: "${ssh-path}/${name}") ssh-filenames;
+  ssh-filenames-key =
+    builtins.filter (lib.hasSuffix ".key")
+    (builtins.attrNames (builtins.readDir ssh-path));
+  ssh-files-pub = map (name: "${ssh-path}/${name}") ssh-filenames-pub;
 in {
   options.my.ssh = {
     enable = mkEnableOption "ssh server";
@@ -35,22 +38,22 @@ in {
     environment.systemPackages = [pkgs.ghostty.terminfo];
 
     users.users.${my.mainUser} = mkIf cfg.enable {
-      openssh.authorizedKeys.keys = map builtins.readFile ssh-files;
+      openssh.authorizedKeys.keys = map builtins.readFile ssh-files-pub;
     };
 
     home-manager.users.${my.mainUser} = mkIf (my.sops && my.homeManager) {
-      sops.secrets = {
-        "ssh-keys/${my.mainUser}/rsa/private" = mkIf cfg.insertPrivKeys {
-          path = "${my.homeDirectory}/.ssh/id_rsa";
-        };
-        "ssh-keys/${my.mainUser}/ed25519/private" = mkIf cfg.insertPrivKeys {
-          path = "${my.homeDirectory}/.ssh/id_ed25519";
-        };
-        "ssh-keys/${my.mainUser}/mldsa44-ed25519/private" = mkIf cfg.insertPrivKeys {
-          path = "${my.homeDirectory}/.ssh/id_mldsa44_ed25519";
-        };
-      };
-      home.file = recursiveMergeAttrs (map (name: {".ssh/${name}" = {source = "${ssh-path}/${name}";};}) ssh-filenames);
+      sops.secrets = recursiveMergeAttrs (
+        map (name: {
+          "ssh-key/${name}" = mkIf cfg.insertPrivKeys {
+            sopsFile = "${ssh-path}/${name}";
+            format = "binary";
+            mode = "0400";
+            path = "${my.homeDirectory}/.ssh/${lib.removeSuffix ".key" name}";
+          };
+        })
+        ssh-filenames-key
+      );
+      home.file = recursiveMergeAttrs (map (name: {".ssh/${name}" = {source = "${ssh-path}/${name}";};}) ssh-filenames-pub);
     };
   };
 }
