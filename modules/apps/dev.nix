@@ -13,11 +13,11 @@ in {
   config = mkIf (builtins.any (ele: (ele == (lib.removeSuffix ".nix" (baseNameOf __curPos.file)))) my.apps) {
     my._packages = with pkgs;
       [
-        # jetbrains.clion
-        jetbrains.pycharm
-        # jetbrains.idea
-        # jetbrains.goland
-        # jetbrains.rider
+        # clion
+        pycharm
+        # idea
+        # goland
+        # rider
         vscode
       ]
       ++ (with jaanonim-pkgs; [forklab]);
