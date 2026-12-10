@@ -2,7 +2,6 @@
   pkgs,
   config,
   lib,
-  jaanonim-pkgs,
   ...
 }:
 with lib; let
@@ -10,14 +9,13 @@ with lib; let
   llama-swap-ip = "localhost"; # Hardcoded for now, could be made configurable if needed
 in {
   config = mkIf (builtins.any (ele: (ele == (lib.removeSuffix ".nix" (baseNameOf __curPos.file)))) my.apps) {
-    my._packages = [
-      jaanonim-pkgs.opencode
+    my._packages = with pkgs; [
+      opencode
     ];
 
     home-manager.users.${my.mainUser} = mkIf my.homeManager {
       programs.opencode = {
         enable = true;
-        package = jaanonim-pkgs.opencode;
         enableMcpIntegration = true;
 
         agents = {
