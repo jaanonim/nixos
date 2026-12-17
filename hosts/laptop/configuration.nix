@@ -141,6 +141,7 @@
       systray = true;
     };
     direnv.enable = true;
+    devenv.enable = true;
     crossCompileSystems = ["aarch64-linux"];
   };
 

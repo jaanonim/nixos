@@ -15,12 +15,7 @@ in {
       kdePackages.gwenview
       vlc
       libvlc
-      (brave.override {
-        # https://github.com/brave/brave-browser/issues/55805
-        commandLineArgs = [
-          "--ozone-platform=x11"
-        ];
-      })
+      brave
       pear-desktop
       onlyoffice-desktopeditors
     ];

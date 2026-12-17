@@ -14,8 +14,8 @@ in {
     my._packages = with pkgs;
       [
         # clion
-        pycharm
-        # idea
+        # pycharm
+        # intellij-idea
         # goland
         # rider
         vscode
