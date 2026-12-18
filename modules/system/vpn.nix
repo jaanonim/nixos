@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  jaanonim-pkgs,
   ...
 }:
 with lib; let
@@ -13,6 +14,11 @@ in {
       type = types.bool;
       default = false;
       description = "Enable systray for tailscale";
+    };
+    networkmanager-plugin = mkOption {
+      type = types.bool;
+      default = false;
+      description = "Enable tailscale networkmanager plugin";
     };
     useAuthKey = mkEnableOption "auth key form sops";
     advertiseRoutes = lib.mkOption {
@@ -28,6 +34,10 @@ in {
       {
         assertion = cfg.useAuthKey -> my.sops;
         message = "to use auth key, sops need to be enabled";
+      }
+      {
+        assertion = cfg.networkmanager-plugin -> config.networking.networkmanager.enable;
+        message = "to use networkmanager plugin, networkmanager need to be enabled";
       }
     ];
 
@@ -47,6 +57,12 @@ in {
           ("--advertise-routes=" + (builtins.concatStringsSep "," cfg.advertiseRoutes))
         ];
       };
+
+    networking.networkmanager = mkIf cfg.networkmanager-plugin {
+      plugins = with jaanonim-pkgs; [
+        tailscale-nm
+      ];
+    };
 
     home-manager.users.${my.mainUser} = mkIf (cfg.systray && my.homeManager) {
       services.tailscale-systray.enable = true;

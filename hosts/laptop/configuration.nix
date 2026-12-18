@@ -138,7 +138,7 @@
     virtualbox.enable = false;
     vpn.tailscale = {
       enable = true;
-      systray = true;
+      networkmanager-plugin = true;
     };
     direnv.enable = true;
     devenv.enable = true;
