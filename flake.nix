@@ -69,12 +69,23 @@
 
       systems = ["x86_64-linux" "aarch64-linux"];
 
+      flake.overlays.default = (import ./pkgs {lib = inputs.nixpkgs.lib;}).overlay;
+
       perSystem = {
         pkgs,
         inputs',
         system,
         ...
-      }: {
+      }: let
+        inherit (pkgs) lib;
+        customPkgs = import ./pkgs {inherit lib;};
+        overlayedPkgs = pkgs.extend customPkgs.overlay;
+        packageNames = map (lib.removeSuffix ".nix") (
+          if pkgs.config.allowUnfree or false
+          then customPkgs.packageFiles
+          else lib.filter (name: !(lib.elem name customPkgs.unfreeFiles)) customPkgs.packageFiles
+        );
+      in {
         devShells.default = import ./shell.nix {
           inherit pkgs;
           inputs = inputs';
@@ -86,10 +97,7 @@
           {
             docs = pkgs.callPackage ./docs {} {inherit inputs pkgs;};
           }
-          // import ./pkgs {
-            inherit inputs pkgs system;
-            inherit (pkgs) lib;
-          };
+          // lib.genAttrs packageNames (name: overlayedPkgs.${name});
       };
     };
 }

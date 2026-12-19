@@ -1,9 +1,13 @@
 {
-  pkgs,
   lib,
+  rider,
+  dotnetCorePackages,
+  dotnetPackages,
+  dotnet-ef,
+  mono,
   ...
 }: let
-  extra-path = with pkgs; [
+  extra-path = [
     # dotnetCorePackages.sdk_6_0
     dotnetCorePackages.sdk_8_0
     # dotnetCorePackages.sdk_9_0
@@ -17,8 +21,8 @@
   extra-lib = [
     # Add any extra libraries you want accessible to Rider here
   ];
-in rec {
-  rider = pkgs.jetbrains.rider.overrideAttrs (attrs: {
+in
+  rider.overrideAttrs (attrs: {
     postInstall =
       ''
         # Wrap rider with extra tools and libraries
@@ -38,15 +42,4 @@ in rec {
         shopt -u extglob
       ''
       + attrs.postInstall or "";
-  });
-
-  riderDesktop = pkgs.makeDesktopItem {
-    name = "jetbrains-rider";
-    desktopName = "Rider";
-    exec = "\"${rider}/bin/rider\"";
-    icon = "rider";
-    type = "Application";
-    # Don't show desktop icon in search or run launcher
-    extraConfig.NoDisplay = "true";
-  };
-}
+  })

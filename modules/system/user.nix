@@ -3,12 +3,12 @@
   self,
   config,
   lib,
-  jaanonim-pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   extraSpecialArgs = {
-    inherit inputs self jaanonim-pkgs;
+    inherit inputs self;
   };
   cfg = config.my;
 in {

@@ -2,25 +2,24 @@
   pkgs,
   config,
   lib,
-  jaanonim-pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   inherit (config) my;
   minimumReleaseAgeDays = 5;
   minimumReleaseAgeMinutes = minimumReleaseAgeDays * 24 * 60;
 in {
   config = mkIf (builtins.any (ele: (ele == (lib.removeSuffix ".nix" (baseNameOf __curPos.file)))) my.apps) {
-    my._packages = with pkgs;
-      [
-        # clion
-        # pycharm
-        # intellij-idea
-        # goland
-        # rider
-        vscode
-      ]
-      ++ (with jaanonim-pkgs; [forklab]);
+    my._packages = with pkgs; [
+      # clion
+      # pycharm
+      # intellij-idea
+      # goland
+      # rider-wrapped
+      vscode
+      forklab
+    ];
 
     # Config for protection against supply chain attacks in package managers
 

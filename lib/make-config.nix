@@ -1,8 +1,4 @@
-{
-  inputs,
-  lib,
-  ...
-}: {
+{inputs, ...}: {
   system,
   osConfig,
   baseModules ? [
@@ -15,7 +11,7 @@ inputs.nixpkgs.lib.nixosSystem rec {
   inherit system;
   pkgs = import inputs.nixpkgs {
     inherit system;
-    overlays = builtins.attrValues (import ../overlays {inherit inputs;});
+    overlays = [(import ../pkgs {lib = inputs.nixpkgs.lib;}).overlay] ++ builtins.attrValues (import ../overlays {inherit inputs;});
     config = {
       inherit (osConfig.my.nix) allowUnfree;
       cudaSupport = osConfig.my.nix.cuda;
@@ -26,7 +22,5 @@ inputs.nixpkgs.lib.nixosSystem rec {
     inherit inputs;
     # pass re-extend lib with system info
     lib = inputs.nixpkgs.lib.extend (_: _: (import ./default.nix {inherit inputs system;}));
-
-    jaanonim-pkgs = import ../pkgs {inherit inputs lib system pkgs;};
   };
 }

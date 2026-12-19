@@ -1,10 +1,11 @@
 {
   lib,
   config,
-  jaanonim-pkgs,
+  pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.vpn.tailscale;
   inherit (config) my;
 in {
@@ -59,9 +60,7 @@ in {
       };
 
     networking.networkmanager = mkIf cfg.networkmanager-plugin {
-      plugins = with jaanonim-pkgs; [
-        tailscale-nm
-      ];
+      plugins = [pkgs.tailscale-nm];
     };
 
     home-manager.users.${my.mainUser} = mkIf (cfg.systray && my.homeManager) {
