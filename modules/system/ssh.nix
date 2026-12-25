@@ -5,7 +5,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   inherit (config) my;
   cfg = config.my.ssh;
   secrets-path = toString inputs.jaanonim-secrets;

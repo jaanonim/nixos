@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   llama-cpp =
     (pkgs.llama-cpp.override {
       cudaSupport = true;

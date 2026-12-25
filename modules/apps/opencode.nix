@@ -4,7 +4,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   inherit (config) my;
   llama-swap-ip = "localhost"; # Hardcoded for now, could be made configurable if needed
 in {

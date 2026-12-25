@@ -3,7 +3,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   inherit (config) my;
 in {
   options.my = {

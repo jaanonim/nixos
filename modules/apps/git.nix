@@ -5,7 +5,8 @@
   inputs,
   ...
 }:
-with lib; let
+with lib;
+let
   inherit (config) my;
   gitPkg = pkgs.gitFull;
   email = "mat8mro@gmail.com";

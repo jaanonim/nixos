@@ -5,7 +5,8 @@
   config,
   ...
 } @ args:
-with lib; let
+with lib;
+let
   inherit (config) my;
   cfg = config.my.sddm;
   base16Scheme = (inputs.stylix.inputs.base16.lib args).mkSchemeAttrs config.stylix.base16Scheme;

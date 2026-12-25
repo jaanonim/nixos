@@ -5,7 +5,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   inherit (config) my;
   localPkgs = import inputs.nixpkgs {
     inherit (pkgs.stdenv.hostPlatform) system;

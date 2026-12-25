@@ -4,7 +4,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   secrets-path = toString inputs.jaanonim-secrets;
   inherit (config) my;
   cfg = my.containers.nginx;

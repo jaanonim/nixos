@@ -7,7 +7,8 @@ Missing backup solution
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   inherit (config) my;
   cfg = my.containers.vaultwarden;
   domain = "vaultwarden.${my.containers._hostDomain}";

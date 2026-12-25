@@ -5,7 +5,8 @@
   inputs,
   ...
 }:
-with lib; let
+with lib;
+let
   inherit (config) my;
   cfg = my.containers.homepage;
 

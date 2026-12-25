@@ -3,7 +3,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   inherit (config) my;
 in {
   imports = map (path: ./. + /${path}) (builtins.attrNames (removeAttrs (builtins.readDir ./.) ["default.nix"]));

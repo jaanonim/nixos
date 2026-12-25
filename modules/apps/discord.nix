@@ -4,7 +4,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   inherit (config) my;
   discordPkg = pkgs.discord.override {
     withVencord = true;
